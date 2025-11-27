@@ -1,155 +1,49 @@
-function validateUsername(username) {
-  if (username.length < 5 || username.length > 15) {
-    return "Error: Username must be between 5 and 15 characters.";
-  }
-  return "Username is valid.";
-}
+const longWords = s => s.match(/\b\w{5,}\b/g) || [];
 
+const usd = arr => arr.map(n => n + "USD");
 
-console.log(validateUsername("bob"));
-console.log(validateUsername("john_doe")); 
+const noVowels = s => s.replace(/[aeiou]/gi, '');
 
-function getProductCategory(productCode) {
-  return productCode.charAt(0);
-}
+const caps = arr => arr.map(w => w.charAt(0).toUpperCase() + w.slice(1));
 
+const mult3or5 = arr => arr.filter(n => n % 3 === 0 || n % 5 === 0);
 
-console.log(getProductCategory("A45BX")); 
-console.log(getProductCategory("B123Z"));
+const initials = name => name.match(/\b\w/g).map(c => c.toUpperCase()).join('.') + '.';
 
-function formatFullName(firstName, lastName) {
-  return lastName.concat(", ", firstName);
-}
+const avg = arr => +(arr.reduce((a,b)=>a+b,0)/arr.length).toFixed(2);
 
-console.log(formatFullName("John", "Doe")); 
+const longestWord = s => s.match(/\w+/g).reduce((a,b)=>b.length>a.length?b:a);
 
+const onlyNumbers = arr => arr.filter(v => typeof v === 'number');
 
-function getLastCharacter(path) {
-  return path[path.length - 1];
-}
+const gmailOnly = emails => emails.filter(e => e.includes("@gmail.com"));
 
+const nameLengths = names => names.map(n => n.length);
 
-console.log(getLastCharacter("/home/user/")); 
-console.log(getLastCharacter("/home/user")); 
+const onlyDigits = s => /^\d+$/.test(s);
 
+const squareGT20 = arr => arr.map(n=>n*n).filter(n=>n>20);
 
-function extractDomain(email) {
-  const atIndex = email.indexOf("@");
-  return email.slice(atIndex + 1);
-}
+const reverseDash = str => str.split(',').reverse().join('-');
 
-console.log(extractDomain("user@example.com")); 
-console.log(extractDomain("admin@company.org")); 
+const shortOut = words => words.filter(w => w.length >= 3);
 
-function extractErrorMessage(log) {
-  const startIndex = log.indexOf("ERROR: ") + 7;
-  return log.substring(startIndex);
-}
+const countChar = (str,ch) => [...str].filter(c=>c===ch).length;
 
+const sumEven = arr => arr.filter(n=>n%2===0).reduce((a,b)=>a+b,0);
 
-console.log(extractErrorMessage("ERROR: Disk not found")); 
+const toObjects = arr => arr.map(v=>({value:v, isEven:v%2===0}));
 
-function getLastFourDigits(cardNumber) {
-  return cardNumber.substr(-4);
-}
+const reverse = s => [...s].reduceRight((a,c)=>a+c,'');
 
+const startsA = arr => arr.filter(w=>/^a/i.test(w));
 
-console.log(getLastFourDigits("1234567890123456")); 
+const formatPhone = p => `(${p.slice(0,3)}) ${p.slice(3,6)}-${p.slice(6)}`;
 
-function formatCountryCode(code) {
-  return code.toUpperCase();
-}
+const halfUp = arr => arr.map(n=>Math.ceil(n/2));
 
+const underscored = s => s.replace(/ /g,'_');
 
-console.log(formatCountryCode("us")); 
-console.log(formatCountryCode("ca")); 
+const adults = users => users.filter(u=>u.age>18).map(u=>u.name);
 
-function normalizeText(text) {
-  return text.toLowerCase();
-}
-
-console.log(normalizeText("JoHn@EmAiL.com")); 
-
-
-function cleanInput(input) {
-  return input.trim();
-}
-
-
-console.log(cleanInput("  hello world  "));
-
-
-function removeLeadingSpaces(text) {
-  return text.trimStart();
-}
-
-console.log(removeLeadingSpaces("   Hello")); 
-console.log(removeLeadingSpaces("   World   ")); 
-
-function removeTrailingSpaces(text) {
-  return text.trimEnd();
-}
-
-
-console.log(removeTrailingSpaces("Hello.   ")); 
-console.log(removeTrailingSpaces("   World!   ")); 
-
-
-function formatInvoiceNumber(number) {
-  return number.padStart(8, "0");
-}
-
-console.log(formatInvoiceNumber("57")); 
-console.log(formatInvoiceNumber("1234"));
-
-function formatColumnName(name) {
-  return name.padEnd(20, " ");
-}
-
-console.log(formatColumnName("John") + "|"); 
-console.log(formatColumnName("Alexander") + "|"); 
-
-function generateSeparator() {
-  return "-".repeat(50);
-}
-
-console.log(generateSeparator()); 
-
-function createSlug(title) {
-  return title.replace(/ /g, "-");
-}
-
-
-console.log(createSlug("My Page Title")); 
-console.log(createSlug("Hello World Example")); 
-
-function parseCSVNumbers(csv) {
-  return csv.split(",").map(num => parseInt(num));
-}
-
-console.log(parseCSVNumbers("12,5,8,130"));
-
-function isCriticalLog(log) {
-  if (log.includes("ERROR")) {
-    return "Critical: " + log;
-  }
-  return log;
-}
-
-console.log(isCriticalLog("ERROR: Connection failed"));
-console.log(isCriticalLog("INFO: System running")); 
-
-function isSecureURL(url) {
-  return url.startsWith("https://");
-}
-
-console.log(isSecureURL("https://example.com"));
-console.log(isSecureURL("http://example.com")); 
-
-function isValidImageFile(filename) {
-  return filename.endsWith(".jpg") || filename.endsWith(".png");
-}
-
-console.log(isValidImageFile("photo.jpg"));
-console.log(isValidImageFile("document.pdf"));
-console.log(isValidImageFile("image.png")); 
+const stats = arr => `Min: ${Math.min(...arr)}, Max: ${Math.max(...arr)}, Count: ${arr.length}`;
